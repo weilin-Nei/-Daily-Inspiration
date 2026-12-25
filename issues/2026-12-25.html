@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>灵感日报 · 每日审美提升</title>
+<style>
+  :root {
+    --paper: #faf8f4;
+    --card: #ffffff;
+    --ink: #1a1815;
+    --ink-2: #4a4640;
+    --ink-3: #8f8a82;
+    --line: #e4dfd6;
+    --line-dark: #c9c2b4;
+    --vermillion: #a4372a;
+    --vermillion-soft: #f7ede9;
+    --gold: #8a7440;
+    --serif: "Songti SC", "STSong", "Noto Serif SC", Georgia, "Times New Roman", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    /* 分类配色 */
+    --hall1: #2c4a6e; --hall1-bg: #eef2f7;
+    --hall2: #5d4a7e; --hall2-bg: #f1eef7;
+    --hall3: #3d6b5e; --hall3-bg: #edf4f1;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.8;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 56px 28px 90px; }
+
+  /* ---------- 馆标 ---------- */
+  header { text-align: center; }
+  .estd {
+    font-family: var(--serif); font-size: 12px; letter-spacing: 5px;
+    color: var(--ink-3); text-transform: uppercase;
+  }
+  .estd::before, .estd::after { content: "——"; margin: 0 10px; color: var(--line-dark); }
+  h1 {
+    font-family: var(--serif); font-size: 44px; font-weight: 600;
+    letter-spacing: 10px; margin: 18px 0 6px; text-indent: 10px;
+  }
+  .motto {
+    font-family: var(--serif); font-size: 14.5px; color: var(--ink-2); letter-spacing: 2px;
+  }
+  .plaque {
+    display: inline-flex; gap: 18px; align-items: center; margin-top: 26px;
+    padding: 8px 26px; border: 1px solid var(--line-dark); border-radius: 2px;
+    font-size: 12.5px; color: var(--ink-2); letter-spacing: 1.5px; background: var(--card);
+  }
+  .plaque b { color: var(--vermillion); font-weight: 600; font-family: var(--serif); }
+
+  /* ---------- 分区标头 ---------- */
+  .section-head {
+    display: flex; align-items: baseline; gap: 14px;
+    margin: 58px 0 8px; padding-bottom: 12px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .section-head .cn { font-family: var(--serif); font-size: 22px; font-weight: 600; letter-spacing: 4px; }
+  .section-head .en { font-size: 11px; letter-spacing: 3px; color: var(--ink-3); text-transform: uppercase; }
+  .section-head .meta { margin-left: auto; font-size: 12.5px; color: var(--ink-3); letter-spacing: 1px; }
+
+  /* ---------- 本期推荐 ---------- */
+  .exhibit {
+    display: flex; gap: 26px; margin-top: 30px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 4px;
+    padding: 30px 32px;
+    box-shadow: 0 1px 2px rgba(26,24,21,0.03);
+  }
+  .exhibit-no {
+    font-family: var(--serif); font-size: 40px; font-weight: 600;
+    color: var(--line-dark); line-height: 1; min-width: 58px;
+    border-right: 1px solid var(--line); padding-right: 22px; align-self: stretch;
+    display: flex; align-items: flex-start; padding-top: 4px;
+  }
+  .exhibit-body { flex: 1; }
+  .tag {
+    display: inline-block; font-size: 11.5px; font-weight: 600; letter-spacing: 2px;
+    padding: 3px 12px; border-radius: 2px; margin-bottom: 12px;
+  }
+  .tag.h1 { color: var(--hall1); background: var(--hall1-bg); }
+  .tag.h2 { color: var(--hall2); background: var(--hall2-bg); }
+  .tag.h3 { color: var(--hall3); background: var(--hall3-bg); }
+  .exhibit h2 {
+    font-family: var(--serif); font-size: 22px; font-weight: 600;
+    line-height: 1.5; letter-spacing: 1px;
+  }
+  .exhibit p { font-size: 14.5px; color: var(--ink-2); margin-top: 10px; }
+  .why {
+    margin-top: 16px; padding: 12px 16px 12px 18px; position: relative;
+    background: var(--vermillion-soft); border-left: 3px solid var(--vermillion);
+    font-size: 13.5px; color: #6e3226; border-radius: 0 3px 3px 0;
+  }
+  .why b { font-family: var(--serif); font-weight: 600; }
+  .entry-link {
+    display: inline-block; margin-top: 16px; font-size: 13px;
+    color: var(--vermillion); text-decoration: none; font-weight: 600; letter-spacing: 1px;
+    border-bottom: 1px solid currentColor; padding-bottom: 1px; word-break: break-all;
+  }
+  .entry-link:hover { opacity: 0.7; }
+  .entry-link::after { content: " ↗"; }
+
+  /* ---------- 灵感资源库 ---------- */
+  .hall { margin-top: 26px; }
+  .hall-head {
+    display: flex; align-items: baseline; gap: 12px;
+    padding: 10px 2px; border-bottom: 1px solid var(--line);
+  }
+  .hall-head .num {
+    font-family: var(--serif); font-size: 16px; font-weight: 600; letter-spacing: 1px;
+  }
+  .hall-head.h1 .num { color: var(--hall1); }
+  .hall-head.h2 .num { color: var(--hall2); }
+  .hall-head.h3 .num { color: var(--hall3); }
+  .hall-head .name { font-family: var(--serif); font-size: 15.5px; font-weight: 600; letter-spacing: 2px; }
+  .hall-head .count { margin-left: auto; font-size: 12px; color: var(--ink-3); letter-spacing: 1px; }
+  .hall ol { list-style: none; }
+  .hall li {
+    display: flex; gap: 14px; align-items: baseline;
+    padding: 11px 2px; border-bottom: 1px dashed var(--line); font-size: 13.5px;
+  }
+  .hall li:last-child { border-bottom: none; }
+  .hall li .d {
+    color: var(--ink-3); font-size: 12px; white-space: nowrap;
+    font-variant-numeric: tabular-nums; min-width: 44px;
+  }
+  .hall li a { color: var(--ink); text-decoration: none; font-weight: 550; white-space: nowrap; }
+  .hall li a:hover { color: var(--vermillion); border-bottom: 1px solid currentColor; }
+  .hall li .note { color: var(--ink-3); font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .empty-hall {
+    padding: 14px 2px; font-size: 13px; color: var(--ink-3);
+    font-family: var(--serif); letter-spacing: 1px;
+  }
+
+  /* ---------- 页脚 ---------- */
+  footer {
+    margin-top: 72px; text-align: center;
+    border-top: 1px solid var(--line-dark); padding-top: 28px;
+  }
+  footer .mark { font-family: var(--serif); font-size: 14px; letter-spacing: 4px; }
+  footer .sub { font-size: 12px; color: var(--ink-3); margin-top: 8px; letter-spacing: 1.5px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===================== 馆标 ===================== -->
+  <header>
+    <div class="estd">Est. 2026</div>
+    <h1>灵感日报</h1>
+    <div class="motto">大屏体验 · 小而美网站 · 移动端亮点 &nbsp;——&nbsp; 审美提升的日常积累</div>
+    <div class="plaque">第 <b>76</b> 期 &nbsp;·&nbsp; 2026 年 12 月 25 日 · 星期五</div>
+  </header>
+
+  <!-- ===================== 本期推荐 =====================
+  每日更新规则（自动化务必遵守）：
+  1. 新增 2 条推荐：复制一个 <article class="exhibit"> 区块插入本区块顶部，编号 .exhibit-no 用 01 / 02，
+     标签 class 按 1大屏/2小而美/3移动端 对应 tag h1 / tag h2 / tag h3，标签文字固定为「分类 Ⅰ · 大屏体验」「分类 Ⅱ · 小而美网站」「分类 Ⅲ · 移动端亮点」；
+  2. plaque 中的期数 +1，日期改为当天；
+  3. 原来当日 2 条推荐：删除整个 exhibit 区块，并在下方「对应分类」的 <ol> 顶部各插入一条灵感条目。
+  ===================== -->
+  <section>
+    <div class="section-head">
+      <span class="cn">本期推荐</span>
+      <span class="en">Today's Picks</span>
+      <span class="meta">每日更新两条</span>
+    </div>
+    <article class="exhibit">
+      <div class="exhibit-no">01</div>
+      <div class="exhibit-body">
+        <span class="tag h1">分类 Ⅰ · 大屏体验</span>
+        <h2>Samsung Smart TV「App Icons and Screenshots」— 把「一个图标怎么在电视桌面上不被裁掉」写成像素级规范：squircle 遮罩安全区、网格自动缩放、双图分层，一份最容易被忽略却最该先读的大屏入口说明书</h2>
+        <p>三星 Smart TV 官方设计规范中被翻得最少、却最该在出图前先读的一页：应用图标必须同时提交 1920×1080 与 512×423 两种尺寸。1920×1080 图标由「Logo 图（32 位 RGBA PNG，&lt;300KB、72 DPI）」与「背景图（24 位 PNG 或 JPG，&lt;300KB）」两张文件叠加而成，且明确警告：部分场景会对图标施加 squircle（圆角超椭圆）遮罩，所有关键元素必须落进遮罩安全区内，否则会被直接裁掉；Logo 应按官方网格布局绘制，才能随屏幕分辨率自动缩放。512×423 则要求单张 24 位 RGB PNG、主图简洁醒目、四周留白。商店截图同样有硬指标：至少 4 张 1920×1080 JPG、单张 &lt;500KB，用于展示应用核心功能。整页没有一句抽象审美形容词，全是尺寸表、文件规格与正反例图示——把「图标在桌面是怎么被看见的」这件事拆成了可逐条验收的工程约束，是 Apps Screen（应用怎么摆）之前更前置的一层（应用入口长什么样）。</p>
+        <div class="why"><b>值得借鉴 ——</b> ① 先定「安全区」再谈图形：squircle 遮罩会吃掉边角元素，电视端图标、焦点放大态与角标都应有一条比安全区更保守的内缩线，这是「三米外 + 圆角裁切」双重约束下最常踩的坑；② 双图分层（透明 Logo 叠加背景）让同一套物料能换背景、适配焦点态与不同桌面主题，比死磕一张合成图更好维护，值得直接写进 TV 端图标交付规范；③ 网格化 Logo + 自动缩放：1080p / 4K 乃至未来分辨率不重出图，靠栅格比例自适应，与「按连续曲线而非按断点做设计」同源，是大屏多分辨率物料的省心解法；④ 商店截图也是产品界面的一部分：至少 4 张 1920×1080、&lt;500KB 的硬指标，倒逼团队把「第一屏卖点」压进四张图里，恰好是评审首页信息层级的现成标尺；⑤ 相比已归档的 Input Methods（焦点几何）与 Apps Screen（信息架构），这一页补的是「入口与物料」这一层——桌面图标是用户看见产品的第一眼，规范越早落定，后续改版成本越低。</div>
+        <a class="entry-link" href="https://developer.samsung.com/smarttv/design/app-icons-and-screenshots.html">Samsung Smart TV App Icons and Screenshots — 1920×1080 双图分层、512×423、squircle 遮罩安全区、网格自动缩放与 4 张商店截图规格，一份可直接照着出图的电视端入口物料规范</a>
+      </div>
+    </article>
+
+    <article class="exhibit">
+      <div class="exhibit-no">02</div>
+      <div class="exhibit-body">
+        <span class="tag h2">分类 Ⅱ · 小而美网站</span>
+        <h2>Bruno Simon's Portfolio — 一份「开着车逛完」的 3D 作品集：把导航藏进一座可驾驶的小岛，键盘、手柄、触屏三套操作等价映射，连「卡住了」都给了一键传送重生</h2>
+        <p>创意开发工程师 Bruno Simon 的个人网站，把「自我介绍」做成了一座用 Three.js 渲染、已接入 TSL / WebGPU 的 3D 小岛：访客开着一辆小车四处探索来认识他和他的项目，首页只有一句「Please drive around to learn more about me and discover the many secrets of this world. And don't break anything!」，没有菜单栏、没有作品列表、没有一句教程。它最值得设计同行研读的不是 3D 技术本身，而是那张完整的「输入映射表」：键盘用 WASD / 方向键移动、Shift 加速、Ctrl 刹车、空格跳、Enter 交互、M 开地图、L 静音、R 复活、数字键触发液压装置；手柄有摇杆、扳机、肩键的整套对应；手机则是一指开车、两指转视角、点车跳跃。世界里埋了成就、奖励、赛道计时、可留言的 whisper、鸣笛与隐藏彩蛋，还配了 Audio / Quality 高低画质开关，以及「I'm stuck! 传送到最近重生点」「Respawn 重置全部物件」「Reset Renderer」等逃生舱。源码以 MIT 开源（folio-2025，含 Blender 文件），配全套 Devlog 与定制 CC0 配乐——「把一份简历变成一段可亲手完成的体验」，且把工程细节完全摊开给同行看。</p>
+        <div class="why"><b>值得借鉴 ——</b> ① 三套输入模态一张等价映射表：键盘 / 手柄 / 触屏各自完整覆盖同一组动作，正是电视端「遥控器方向键 + 游戏手柄 + 手机伴侣 / 触屏」多设备一致性的教科书写法，可直接抄成团队的输入映射矩阵；② 把导航藏进空间而非菜单树：整座岛就是信息架构，M 键地图是「全局总览」，探索即浏览——对应大屏「内容即入口、一层直达、少一层菜单」的诉求，是空间化首页最有想象力的参照；③ 零说明书的上手：第一屏一句话 + 一辆车 + 一条路，规则在第一次踩油门时自证，与电视端「没人会读引导页」的处境完全一致；④ 「I'm stuck!」一键传送重生 + 画质档位：预先承认用户会迷路、会卡住、设备性能有差异，并给出退路与降级档，这是大屏应用最该有却最常缺的容错与性能分层意识；⑤ 成就 / 彩蛋 / 留言把「逛一遍」变成「愿意多待一会儿」，再叠加开源源码与 Devlog，证明「小而美」精品站同样可以是一套可复用、可拆解的工程范本，而非一次性的视觉烟花。</div>
+        <a class="entry-link" href="https://bruno-simon.com/">Bruno Simon's Portfolio — 用 Three.js / WebGPU 把作品集做成可驾驶的 3D 小岛：键盘 / 手柄 / 触屏三套等价操控、M 键地图、成就彩蛋与「I'm stuck!」一键重生</a>
+      </div>
+    </article>
+    </section>
+
+  <!-- ===================== 灵感资源库 =====================
+  灵感条目格式（自动化务必遵守）：
+  <li><span class="d">MM.DD</span><a href="链接">标题</a><span class="note">一句话点评</span></li>
+  新条目插入对应分类 <ol> 的顶部；同步更新 hall-head 里的 count 文字（X 条灵感）。
+  ===================== -->
+  <section>
+    <div class="section-head">
+      <span class="cn">灵感资源库</span>
+      <span class="en">Inspiration Library</span>
+      <span class="meta">按分类归档 · 持续积累中</span>
+    </div>
+
+    <div class="hall">
+      <div class="hall-head h1">
+        <span class="num">Ⅰ</span><span class="name">大屏体验</span>
+        <span class="count">51 条灵感</span>
+      </div>
+      <ol>
+        <li><span class="d">12.18</span><a href="https://developer.samsung.com/smarttv/design/apps-screen.html">Samsung Smart TV「Apps Screen」设计规范 — 把「1080p 上怎么摆、焦点怎么走、弹层几秒消失」写成一套可照抄的数字：一份最不像规范的大屏信息架构教科书</a><span class="note">UHD 1920×1080/FHD 1280×720、One UI Sans 四档字重 200/300/400/600 与行距 1.2/1.4,横排 vs 竖栏 info architecture 的焦点跨区翻车边界,Moving Focus vs Fixed Focus 取舍,滚动条进页 2s/停 1s、进度 100ms 起、弹层 Message/Action 60s/Toast 3s/PIN 永不,关闭按钮永远末位+Action 弹层焦点落首项</span></li>
+        <li><span class="d">12.17</span><a href="https://www.bbc.co.uk/iplayer/help/questions/recent-changes-to-iplayer/apple-tv-changes">BBC iPlayer Apple TV 版改版 — 导航从「顶部横排」搬回「左侧竖栏」：一次把 UHD、无障碍与家长控制重新装进应用内的大屏信息架构手术</a><span class="note">导航顶部→左侧竖栏七入口(Channels 支持从头看直播),与 Netflix 上移实验方向相反,UHD 仅第2/3/4代 4K 且直播未上,无障碍偏好继承而非重设+播放中一个对话气泡聚合字幕/字号/手语/音频描述,家长控制从系统层收进应用层旧 PIN 失效,iPhone 键盘与语音搜索回退并给两条替代路径,儿童档案与 Watchlist 编辑 coming soon——一份把能力分级/退化/路线图摊开的变更沟通范本</span></li>
+        <li><span class="d">12.14</span><a href="https://developer.samsung.com/smarttv/design/text-input.html">Samsung Smart TV Text Input — 把「电视上打字」写成规范：输入框绝不被键盘遮挡、物理键盘接入让 IME 隐身、连续输入用 Next/Done 串场</a><span class="note">必须有屏幕键盘可自建或用 SDK 自带 Samsung IME,输入框不得与键盘重叠且无任何部分被遮挡,推荐词系统默认基于已输入字符+字符区四向键焦点,物理键盘输入→IME 消失+输入框上移顶部、切回遥控器/鼠标→IME 自动浮现,用户名→密码用 Next 代替 Done 并自动换 IME</span></li>
+        <li><span class="d">12.13</span><a href="https://developer.samsung.com/smarttv/design/input-methods.html">Samsung Smart TV Input Methods — 把遥控器五颗基础键写成一套「焦点几何」：不循环、记住起点、返回落回原位</a><span class="note">只用基础键可达全部功能+非基础键随机型地区变化,不可用态 translucent 仍可获焦且二选一静默/引导,列表焦点不循环/到边缘内容反向滚动,2-Directional Grid 按中心点距离选最近项且记住起点,Tab 聚焦展开 vs 选中展开+焦点回位,触屏/鼠标等价交互表+横向列表翻页箭头置灰</span></li>
+        <li><span class="d">12.10</span><a href="https://developer.samsung.com/smarttv/design/media-player.html">Samsung Smart TV Media Player 设计规范 — 把「遥控器只有一颗播放键」的约束解成按键-焦点-弹层状态表</a><span class="note">控制条显示时 LEFT/RIGHT 移焦点、消失时变 ±10 秒且焦点落进度条,单实体 PLAY/PAUSE 键的上下文双语义,5 秒无操作自动消失,不可用态 dimmed 而非隐藏,视频/图片/音乐三场景</span></li>
+        <li><span class="d">12.09</span><a href="https://support.apple.com/zh-cn/guide/tv/atvb457e13ae/26/tvos/26">tvOS 26 官方新功能清单 — Liquid Glass 第一次上大屏，字幕、家庭档案与个性化推荐被写进同一份版本路线图</a><span class="note">Liquid Glass 官方底线「衬托操作又不干扰播放」,26.4 播放中改字幕样式+妙选浏览可个人/家庭自定义,26.2 全家档案+适龄过滤+4 位码,26.1 Apple TV+ 更名,F1 最多 30 路直播流多画面+开机选档案/默认 AirPlay 输出</span></li>
+        <li><span class="d">12.06</span><a href="https://letterboxd.com/">Letterboxd — 2026 年度 Apple TV App：把「一个人的观影日记」变成客厅里可以一起看的东西</a><span class="note">评分/影评/片单/41.9 亿部次观影记录,观点层(好友评分+社区片单)上大屏而非只留手机端,海报墙+焦点展开的「内容即 UI」,首个「社交内容优先于播放器」的大屏获奖应用</span></li>
+        <li><span class="d">12.03</span><a href="https://www.whats-on-netflix.com/news/first-look-netflix-new-tv-video-player-redesign/">Netflix TV 播放器改版测试 — 把「遥控器上已有的键」请出界面</a><span class="note">删屏幕播放/暂停与返回按钮的依据是设备事实而非极简美学,音字幕合并为不暂停播放的底部 overlay,直播「从头看 or 跳到直播中」二选一提示,一次只改一层的测试节奏样本</span></li>
+        <li><span class="d">12.01</span><a href="https://developer.apple.com/app-store/app-store-awards-2026">App Store Awards 2026 — 官方首次把「电视端 App」单列为年度奖类目</a><span class="note">Apple TV App of the Year 入围 Case Solved / Letterboxd / Pocket Casts,奖项类目本身是「大屏值得单独投入」的市场信号,三款共性是不做视频货架而是重构客厅角色</span></li>
+        <li><span class="d">11.28</span><a href="https://io.google/2025/explore/technical-session-12">Google I/O 2025 技术专场 — 官方把「做一台好 TV 应用」定性为 Beginner 难度的初级课</a><span class="note">视频发现 API 推广内容 + 内存优化单列为最佳实践 + Compose for TV 增强 + Android 16 for TV 准备,大屏门槛不在算法在纪律,升级窗口是改版排期的官方锚点</span></li>
+        <li><span class="d">11.26</span><a href="https://developer.amazon.com/zh/apps-and-games/vega">Vega OS — Amazon 把电视应用的底座从 Android 换成 React Native，顺手把「焦点」做成了平台一等 API</a><span class="note">导航/焦点/状态管理三组原生 API 就是大屏体验的全部骨架,与 Apple Focus Engine、BBC LRUD 拼成「焦点工程」三件套,新装机/存量机双轨排期与「重写而非移植」的成本模型值得立项照抄</span></li>
+        <li><span class="d">11.25</span><a href="https://blippo.plus/">Blippo+ — Panic 把「电视性」做成产品：不许点播、全员同步、11 周循环的模拟电视台</a><span class="note">实时/同步/线性/稀缺这四个被点播消灭的变量被当成产品人格,跨频道碎片剧情让换台本身成为玩法,像素级还原的旧图形字体是差异化的物料基础</span></li>
+        <li><span class="d">11.24</span><a href="https://help.netflix.com/zh-CN/node/321880164349028">Netflix 电视端大改版官方说明 — 菜单从左侧栏搬到顶部，18 个月后又开测回摆的大屏导航实验</a><span class="note">顶部常驻菜单+Back 回顶、My Netflix 枢纽、删入口必附「降级路径」、焦点态承载 Emmy/高重看标签，「decision fatigue is real」可直接进立项书</span></li>
+        <li><span class="d">11.22</span><a href="https://www.aboutamazon.com/news/devices/new-fire-tv-upgrades-features-2026">Fire TV 2026 界面大改 — Amazon 把「找内容要花 12 分钟」写成了改版的北极星指标</a><span class="note">导航收敛为 8 个内容类型 Tab 而非按应用罗列、pinned 应用 6→20、长按 Home 出右侧快捷面板不打断播放、底层重写带来 20–30% 提速,改版立项书可直接抄「先给北极星一个数」的论证结构</span></li>
+        <li><span class="d">11.20</span><a href="https://www.nrta.gov.cn/col/col1588/art/2026/art_86d1405c4d964f07ac1baa7422a34669.html">国家广电总局第 18 号令 — 把「开机看全屏直播、首页免费专区、一键切信源」写成硬条款（2026-11-27 施行）</a><span class="note">交互式网络电视运营服务管理暂行规定,开机流程与首页结构首次法定化,违反第十三条/十四条可罚 1 万至 10 万,中国大屏产品合规评审的新地基</span></li>
+        <li><span class="d">11.19</span><a href="https://developer.hbbtv.org/news/hbbtv-2-0-5-specification-published-by-etsi">HbbTV 2.0.5 由 ETSI 正式出版 — DRM 与 WebAssembly 首次写进电视核心规范</a><span class="note">ETSI TS 102 796 V1.8.1,DRM 要求 PlayReady/Widevine 至少其一、WASM 正式纳入、VVC/AV1 可选、DVB-I 应用承接合规入口,付费内容链路评审的新基线</span></li>
+        <li><span class="d">11.17</span><a href="https://blog.youtube/news-and-events/made-on-youtube-creators-shorts-series-tv-features/">YouTube 官方博客 — Shorts 剧集化、语音发评论、Posts 上电视的客厅端功能公告</a><span class="note">「Top 100 创作者过半以 TV 为第一屏」的数据锚点,Shorts 季/集结构示范碎片内容客厅化连播,语音评论与 Posts 上 TV 是大屏完成社交回环的少数官方样本</span></li>
+        <li><span class="d">11.14</span><a href="https://support.google.com/youtube/thread/394085818">YouTube TV 观看页多年首次大改 — 控制条「左关系 / 中传输 / 右操作」三分组的官方 IA 拆解</a><span class="note">标题移到左上角且不可点、信息收进「描述」侧栏(元数据/评论/章节/AI 标注),订阅常驻并按付费态自动变体,主画面只留控制、元数据可召回的大屏分层范本</span></li>
+        <li><span class="d">11.13</span><a href="https://blog.zh-hant.playstation.com/2020/10/15/20201015-ps5/">PlayStation 5 次世代用户体验 — 索尼官方亲述「不退出游戏」的大屏交互</a><span class="note">控制中心以叠层浮出系统级功能、行动卡把关卡挑战变成可直达深链接、子母画面边玩边看,「等候时间越短」这句总纲可直接当大屏北极星指标</span></li>
+        <li><span class="d">11.12</span><a href="https://g.co/tv/io25blog">Google I/O 2025 官方博客 — 「继续观看」一行吃掉全平台 60% 的交互</a><span class="note">2.7 亿月活底盘上 Continue Watching 一行驱动 Google TV 60% 交互,Video Discovery API 三件套(Resumption/Entitlements/Recommendations)可当自查表,焦点 Codelab 与内存优化指南给评审提供官方基准</span></li>
+        <li><span class="d">11.11</span><a href="https://webostv.developer.lge.com/develop/guides/design-principles">LG webOS TV 设计原则 — 一屏不超过两个想法的大屏官方哲学</a><span class="note">Keep it simple / Give it life / Make it personal 等五原则,「80% 的电视体验是动效与声音」但不要堆砌,第五条一致性自问句可直接抄进跨端走查清单</span></li>
+        <li><span class="d">11.09</span><a href="https://netflixtechblog.com/genpage-towards-end-to-end-generative-homepage-construction-at-netflix-77146fba8a08">Netflix TechBlog GenPage — 用一个生成式模型把整张电视首页「写」出来</a><span class="note">整页自回归生成替代多阶段流水线,RL 整页优化核心指标涨、延迟反降 20%,「首页是二维版面而非一维排序」的 TV 内容货架整页视角</span></li>
+        <li><span class="d">11.06</span><a href="https://www.bbc.co.uk/accessibility/forproducts/guides/subtitles/">BBC Subtitle Guidelines — 把「三米外读清一行字」写成硬指标的字幕规范</a><span class="note">广播 37 字符/行、在线行宽≤68%、两行上限、160–180 wpm、每词约 0.3s、断行只落标点,可直接抄进任何 10-foot 文本层的预算表</span></li>
+        <li><span class="d">11.05</span><a href="https://developer.android.com/training/tv/discovery/recommendations-channel">Android TV「主屏幕上的频道」— 一行内容即一个频道的官方规范</a><span class="note">频道=行模型,Watch Next 固定第二行且应用只能写不能排,自建频道须经用户批准、默认频道免批准自动出现,内容运营权与排序权分配的教科书</span></li>
+        <li><span class="d">11.03</span><a href="https://developer.android.com/training/tv/start/layouts">Compose for TV — Google 把「客厅组件」写成了官方 UI 库</a><span class="note">tv-material 1.0 与移动同名但禁混用,BringIntoViewSpec 30% 焦点枢轴 + 沉浸式列表 + Carousel,电视端内容货架的官方零件目录</span></li>
+        <li><span class="d">11.02</span><a href="https://websiddu.com/work/google-tv-design-systems">Google TV 设计系统（Amati）— 一份被公开到网上的大屏设计系统原文</a><span class="note">三条前置事实（只经 D-pad / 10 英尺 / 多人共享）→ 四原则 → 48dp/27dp 边距与 12×52dp 网格,内容取色 + 双光源 + 三个 Figma 插件,大屏设计系统骨架的完整范本</span></li>
+        <li><span class="d">10.31</span><a href="https://netflixtechblog.com/bringing-rich-experiences-to-memory-constrained-tv-devices-6de771eabb16">Netflix TechBlog — 一个「会动的推荐位」背后是一本显存账本</a><span class="note">纹理显存=宽×高×4、720p 全屏图 3.5MB、老设备显存池 28MB、生态 20–96MB 分档,电视端动效先算账再谈审美</span></li>
+        <li><span class="d">10.30</span><a href="https://learn.microsoft.com/en-us/gaming/accessibility/guidelines">Xbox Accessibility Guidelines — 把「三米外看得清、焦点永远在」写成 23 条可验收条款</a><span class="note">101–123 共 23 条,1080p 最小字号 26px / 4K 52px 且须可放大 200%,行距≥1.5、每行≤80 字符(CJK 40),113 条焦点三铁律:永远可见/不落不可见元素/弹窗收口焦点</span></li>
+        <li><span class="d">10.28</span><a href="https://developer.roku.com/dev/docs/key-design-principles">Roku Key Design Principles — 官方 TV UI「是/否」评审问句清单</a><span class="note">把抽象的「好 UI」翻译成一串可直接回答的问句，「少一步不如少一层认知负担」,评审会照着问一遍就能暴露问题</span></li>
+        <li><span class="d">10.26</span><a href="https://developer.hbbtv.org/">HbbTV — 电视「红键」背后的广播与宽带合流官方规范</a><span class="note">无障碍「可查询可接管」+ DVB-I 直播上 IP + 语音映射回标准按键,坐标空间 1280×720→1080p 迁移史,2026-02 已到 2.0.5</span></li>
+        <li><span class="d">10.24</span><a href="https://developer.android.com/docs/quality-guidelines/tv-app-quality">Android TV App Quality — Google 官方「什么算合格电视应用」的三层可打分清单</a><span class="note">Tier 3/2/1 分层 + TV-DP 五向可达、TV-OV 安全区、TV-FR 帧率匹配、TV-AX 无障碍逐条编号,可直接当评审与验收表</span></li>
+        <li><span class="d">10.23</span><a href="https://github.com/bbc/lrud-spatial">BBC LRUD Spatial — 电视端空间导航的开源实现</a><span class="note">投影筛选 + 对齐/距离打分决定焦点落点,activeChild/rememberFocus 记住每层上次位置,把客厅焦点规则可执行化</span></li>
+        <li><span class="d">10.20</span><a href="https://developers.google.com/cast/docs/design_checklist">Google Cast 设计核对清单 — 投屏体验逐条可验收的官方 Checklist</a><span class="note">第二屏全链路状态规范,投放按钮/对话框/自动播放队列/接收端非触摸与触摸双形态,直接当走查表用</span></li>
+        <li><span class="d">10.19</span><a href="https://www.behance.net/search/projects/smart%20tv%20ui">Behance · Smart TV UI 项目精选集</a><span class="note">10,000+ 电视端完整 Case Study,「为什么这样排」的推导过程可见,大屏竞品 moodboard 的原料库</span></li>
+        <li><span class="d">10.16</span><a href="https://www.smashingmagazine.com/2025/08/designing-tv-evergreen-pattern-shapes-tv-experiences/">Designing For TV — Smashing Magazine 电视界面设计系列</a><span class="note">从历史与遥控器原点切入，把 10-foot experience 与六键心智模型变成 TV 方案评审的共同语言</span></li>
+        <li><span class="d">09.17</span><a href="https://www.nngroup.com/articles/smart-tv-usability/">Smart-TV Usability — Nielsen Norman Group 的智能电视可用性研究</a><span class="note">NN/g 用实测揭示 TV 端任务成本,五条原则可直接作为可用性走查条目</span></li>
+        <li><span class="d">09.15</span><a href="https://learn.microsoft.com/en-us/windows/apps/design/devices/designing-for-tv">Designing for Xbox and TV — Microsoft 官方 10-Foot 体验设计文档</a><span class="note">把客厅体验量化成工程参数:6 次点击上限、TV-safe area 27/48 epx、TV-safe colors 的验收思维</span></li>
+        <li><span class="d">09.15</span><a href="https://developer.apple.com/documentation/uikit/about-focus-interactions-for-apple-tv">About Focus Interactions for Apple TV — Apple 官方 Focus Engine 交互文档</a><span class="note">tvOS 焦点引擎底层机制:几何判定、焦点环境逐级传递、UIFocusGuide 桥接,把焦点规则变成可验收标准</span></li>
+        <li><span class="d">09.14</span><a href="https://developer.apple.com/design/resources/">Apple Design Resources — tvOS 18 UI Kit + Parallax Previewer</a><span class="note">Apple 官方可下载 TV 端设计文件,UI Kit + Parallax Previewer 把 Top Shelf 视差规范实例化</span></li>
+        <li><span class="d">09.13</span><a href="https://developer.samsung.com/smarttv/design/design-principles.html">Samsung Tizen TV — Design Principles</a><span class="note">三星官方"3 米 + 四方向键 + 多人共享"客厅端设计哲学五条原则 + 三条不可商量约束,与已归档 UX Checklist 互补</span></li>
+        <li><span class="d">09.10</span><a href="https://developer.roku.com/dev/docs/general-tv-ui-philosophy">Roku UI Philosophy — 美国客厅端第一流媒体平台的 TV 端设计哲学 10 条</a><span class="note">250ms 响应 / 30fps / 15s 启动的性能预算 + 遥控器四方向键可达的硬约束</span></li>
+        <li><span class="d">09.09</span><a href="https://developer.apple.com/design/human-interface-guidelines/tvos">tvOS Human Interface Guidelines — Apple 官方大屏界面设计基线</a><span class="note">Apple 官方 tvOS 设计基线,聚焦/视差/10-foot 体验的入门必读</span></li>
+        <li><span class="d">09.09</span><a href="https://tv.google/">Google TV — 客厅端内容发现与聚合的标杆范式</a><span class="note">内容优先于应用的电视桌面,跨应用统一搜索与 watchlist 是客厅产品必看样本</span></li>
+        <li><span class="d">09.08</span><a href="https://github.com/android/tv-samples">Android TV Samples — Google 官方客厅端参考实现仓库</a><span class="note">可编译的 Kotlin/Compose 代码，理解 TV 间距、焦点放大、遥控器交互的直接工程参照</span></li>
+        <li><span class="d">09.07</span><a href="https://developer.apple.com/design/awards/">Apple Design Awards — Apple 官方策展的权威 TV/移动端设计奖池</a><span class="note">按视觉/创新/包容/社会/互动/趣味六大维度评审，覆盖 tvOS/Apple TV 的官方权威灵感池</span></li>
+        <li><span class="d">09.06</span><a href="https://developer.amazon.com/docs/fire-tv/design-guidelines.html">Amazon Fire TV — Design Guidelines</a><span class="note">10-foot 体验 + Focus First 焦点优先 + 语音/方向键双模态的客厅端规范</span></li>
+        <li><span class="d">09.05</span><a href="https://developer.samsung.com/smarttv/design/ux-checklist.html">Samsung Tizen TV — UX 验收清单</a><span class="note">图标 1920×1080、网格化聚焦、四方向键可达的硬性验收准绳</span></li>
+        <li><span class="d">09.04</span><a href="https://webostv.developer.lge.com/distribute/app-self-checklist">LG webOS TV — 大屏应用 UX 合规清单</a><span class="note">强制焦点反馈、Back 回 Home、按钮≥75px 的官方验收准绳</span></li>
+        <li><span class="d">08.28</span><a href="https://dribbble.com/tags/smarttv">Dribbble · Smart TV UI 精选集</a><span class="note">190+ 大屏界面聚合，焦点态与节目单排版的灵感池</span></li>
+        <li><span class="d">08.27</span><a href="https://developer.apple.com/design/human-interface-guidelines/top-shelf">tvOS Top Shelf 官方设计指南</a><span class="note">全屏 Carousel 轮播，内容即 UI 的权威示范</span></li>
+        <li><span class="d">08.27</span><a href="https://developer.android.com/design/ui/tv/guides/foundations/design-for-tv">Android TV 官方设计指南</a><span class="note">10-foot UI 与焦点导航体系，电视端产品必读基线</span></li>
+      </ol>
+    </div>
+
+    <div class="hall">
+      <div class="hall-head h2">
+        <span class="num">Ⅱ</span><span class="name">小而美网站</span>
+        <span class="count">50 条灵感</span>
+      </div>
+      <ol>
+        <li><span class="d">12.22</span><a href="https://neal.fun/">Neal.fun — 一个人把网页做成 40 多个「一打开就能上手」的互动小实验：没有导航栏、没有账号、没有一句说明书，却让千万人玩着玩着就懂了尺度、概率与暗黑模式</a><span class="note">Neal Agarwal 个人站,首页一句「games and stuff by Neal」+浇水小植物+纯图标网格,Infinite Craft/The Password Game/Spend Bill Gates' Money/The Size of Space/Dark Patterns 等 40+ 互动装置,零导航零账号零广告零引导、规则藏进第一次点击,Dark Patterns 把偷偷加购/确认羞辱/假通知/UI Switcheroo 做成可亲手触发的实例——改版评审的反向清单</span></li>
+        <li><span class="d">12.17</span><a href="https://seeing-theory.brown.edu/">Seeing Theory — 布朗大学把「概率统计」做成六章可交互的视觉教科书：掷硬币、摇骰子、抽卡牌，让抽象公式在你手底下当场收敛</a><span class="note">掷硬币/摇骰子/抽卡牌看大数定律收敛,拖蓝条把均匀硬币改偏心、分布/期望/方差实时变,蓝=理论真值绿=实际观测双色语义贯穿六章,一次操作→×100 累计双档先建直觉再验证,公式与图上下并置+滚动推进章节,零广告零注册免费,把最难抽象知识做成能上手的实验</span></li>
+        <li><span class="d">12.15</span><a href="https://pudding.cool/">The Pudding — 把「数据新闻」做成一屏一屏滚动展开的视觉论证：每篇一套定制视觉语言，用图表本身当论据，而不是给文字配插图</a><span class="note">独立数据叙事站更新到第 230 期,对数坐标讲算力爆炸+「1:1 铺开要滑 9950 年」身体尺度类比,滚动逐屏揭示的可交互图表+每篇定制视觉语言,赞助制无广告无付费墙</span></li>
+        <li><span class="d">12.13</span><a href="https://www.shopify.com/editions/winter2026">Shopify Editions Winter '26 — 把 150+ 个功能更新做成一本可交互的「文艺复兴」杂志：Scrollytelling + Bento Grid 的叙事式发布页</a><span class="note">150+ 更新+文艺复兴统领隐喻,Scrollytelling(滚动叙事)+Bento Grid(便当盒)组织整页,按 Sidekick/Agentic/Online/Retail/Marketing/Checkout 章节推进,不等宽卡片承载不同体量信息+卡片下挂直达真实文档的 CTA,四段动词讲清一个 AI 功能,高信息密度靠章节节奏而非留白保持可读</span></li>
+        <li><span class="d">12.12</span><a href="https://m3.material.io/blog/building-with-m3-expressive">Material 3 Expressive — Google 把「更有表现力」做成 46 项研究、1.8 万人验证的设计系统升级，关键 UI 元素被发现的速度最高快 4 倍</a><span class="note">这不是 Material 4 而是 M3 演化,把表现力拆成颜色/形状/尺寸/动效/容纳五变量+14 组件,spatial springs 管位移/effects springs 管颜色透明度,可变字体 emphasized 层级,35 形状+shape-morph,第三强调色,18–24 岁偏好 87%+关键 UI 识别快 4 倍,反向警示「小形状削弱关键操作权重」</span></li>
+        <li><span class="d">12.10</span><a href="https://fluent2.microsoft.design/">Fluent 2 Design System — 微软把一套设计系统铺到四端，还把无障碍做成可装进 Figma 的工具</a><span class="note">Web(React)/iOS/Android/Windows 四端组件库 + A11y Focus Order / Color Contrast Checker / Content Reel / Icon Scaling Tool 四款 Figma 插件 + Teams/Outlook 真实迁移背书,文档只是入口、可执行工具与真实案例才是主体</span></li>
+        <li><span class="d">12.08</span><a href="https://www.realtimecolors.com/">Realtime Colors — 把配色从「色卡」搬进真实网页：让 60-30-10 的面积分布一眼可见</a><span class="note">五槽取色实时铺到真实网站版面 + Google Fonts 同步换字,三灯对比度把 WCAG 结果翻译成信号灯,蒙德里安构图解释 60-30-10 面积分配,参数进 URL 永久链接 + CSS/SCSS/PNG/ZIP 导出,30 万用户 100% 免费</span></li>
+        <li><span class="d">12.04</span><a href="https://every-layout.dev/">Every Layout — 13 个「算法化布局原语」把断点从 CSS 里赶出去的布局在线书（第 3 版）</a><span class="note">Heydon Pickering &amp; Andy Bell 合著,Stack/Sidebar/Switcher 等 13 原语配代码生成器与自定义元素,布局对容器响应而非视口响应,TV 端 1080p/4K 适配的心智模型,rudiments 与三大核心布局免费试读</span></li>
+        <li><span class="d">12.03</span><a href="https://nicelydone.club/">Nicelydone — 可以「搜截图里的字」的真实 SaaS 界面灵感库</a><span class="note">233,573 张截图 / 29,180 完整流程 / 500+ SaaS,截图内文字检索 + 自然语言找例子 + Collections 团队共享 + 一键复制进 Figma,检索粒度从站点降到屏内文字</span></li>
+        <li><span class="d">12.02</span><a href="https://cubic-bezier.com/">cubic-bezier.com — 一根可以「上手拽」的贝塞尔曲线调参工具</a><span class="note">easings.net 姊妹站,拖控制点实时调曲线 + 五条经典曲线同屏叠加对比 + 参数永久链接,与 easings.net 组成「查表 vs 调参」的动效走查闭环</span></li>
+        <li><span class="d">11.29</span><a href="https://v-fonts.com/">v-fonts — 把「一根字重轴」摊开成可检索目录的可变字体专门库</a><span class="note">Nick Sherman 单人维护,Roboto Flex 的 wght/wdth/opsz 乃至 Melt 这类罕见自定义轴逐条列出,按轴取值范围定大屏字体预算,「按轴检索」的信息架构可抄进设计系统文档</span></li>
+        <li><span class="d">11.26</span><a href="https://www.whocanuse.com/">WhoCanUse — 不只告诉你这套配色「不合格」，还告诉你它卡住了世界上多少人</a><span class="note">14 种视觉状态 + 直射阳光/夜间模拟各给 A/AA/AAA 评级,白内障 33% 与低视力 31% 正中客厅场景重灾区,「一个变量 × N 种条件」的横评版式可直接做成团队走查页</span></li>
+        <li><span class="d">11.24</span><a href="https://principles.design/examples/">Design Principles — 237 份真实组织的设计原则文库，把「我们信什么」变成可横向对照的决策工具</a><span class="note">TiVo/Tizen/BBC/Android 四份 TV 原则同页可比，「组织立场」与「通用法则」分开索引防偏好伪装成规律，元层「原则该怎么写」文档最稀缺</span></li>
+        <li><span class="d">11.23</span><a href="https://www.growth.design/case-studies">Growth.Design — 52 篇免费 UX 漫画拆解 + 106 条认知偏差的四步决策周期</a><span class="note">「先演一遍、再给原则」的叙事顺序,每篇 2–5 分钟键盘方向键翻页 + 纯文字版,案例按 Psychology/Ethics/Onboarding/Retention/Revenue/Referral 六维筛,暗模式与收入案例并排摆</span></li>
+        <li><span class="d">11.22</span><a href="https://practicaltypography.com/">Butterick's Practical Typography — 一位字体设计师把整套排版规则写成免费在线书，还用这本书自己排版这本书</a><span class="note">「十分钟后就能用」的五条硬规则:正文 15–25px、行距 120–145%、每行 45–90 字符、先正文后装饰,站内一键切换六种字体亲自对比,荣誉制无付费墙活了 13 年</span></li>
+        <li><span class="d">11.21</span><a href="https://rive.app/">Rive — 把「动效交付」变成一个文件的交互动效引擎</a><span class="note">Spotify Wrapped/Duolingo 生产环境在用,State Machine 把界面状态显式建模,一个文件跑电视/车机/主机,动效资产单一事实来源,文件比传统方案小 90%</span></li>
+        <li><span class="d">11.19</span><a href="https://fontjoy.com/">Fontjoy — 神经网络一键生成「标题 + 副标 + 正文」三档字体搭配</a><span class="note">对比度滑杆把搭配审美变成单一参数(Same↔Very Different),锁定单档只重摇其余,三档预览即最小字体系统框架,免费开源</span></li>
+        <li><span class="d">11.18</span><a href="https://www.radix-ui.com/colors">Radix Colors — 30 色系 × 12 步、每一步都有明确 UI 用例的开源配色系统</a><span class="note">1–2 背景/3–5 组件/6–8 边框/9 可交互面/10–12 文字的语义分层,暗色模式一个 class 即镜像实现,APCA 校验文字对比度,深色大屏 design token 可整套借用</span></li>
+        <li><span class="d">11.17</span><a href="https://www.fontshare.com/pairs">Fontshare Pairs — 100 组官方「标题 + 正文」字体搭配一键打包</a><span class="note">字体厂商本人配好的标题字与正文字同屏试排可替换示例文字,一键双字体 OTF/TTF+WOFF2/CSS 同包,ITF FFL 免费商用,跨端定字体层级可整组借用</span></li>
+        <li><span class="d">11.16</span><a href="https://easings.net/">easings.net — 30+ 条缓动曲线「先看动画、再抄代码」的一页速查表</a><span class="note">同一函数演示大小/位置/透明度三种属性变化,CSS/PostCSS/JS 三种实现代码,elastic 与 bounce 标注须走 @keyframes,动效评审先在此定曲线再进设计稿</span></li>
+        <li><span class="d">11.14</span><a href="https://utopia.fyi/">Utopia — 拒绝断点：小屏大屏两个锚点比例之间插值的流式响应式计算器合集</a><span class="note">Type/Space/Grid/Clamp 四台免费计算器输出 CSS 自定义属性 + clamp(),「不为 N 个断点做设计、为一条连续曲线做设计」,TV 端 1080p/4K 字号定标可直接套用</span></li>
+        <li><span class="d">11.12</span><a href="https://savee.com/">Savee — 按颜色检索的设计师灵感收藏夹</a><span class="note">一键收藏进看板,按词/颜色/图片/标签四维检索 600 万+ 社区策展参考,团队看板评论钉在参考图上,连灵感库都开始供货 Savee MCP 给 AI 工具</span></li>
+        <li><span class="d">11.10</span><a href="https://goodui.org/">GoodUI — 把「这个改动有没有用」变成 635 次真实 A/B 测试的答案库</a><span class="note">141 条 UI 模式背后 635 次测试 / 1.47 亿访客样本,165 胜 43 败 427 无差异全公开,评审时把「我觉得」换成「Pattern #41 验证过」的证据库</span></li>
+        <li><span class="d">11.09</span><a href="https://atlassian.design/">Atlassian Design — 一家把设计系统当作「持续运营的产品」来写的官方门户</a><span class="note">Foundations/Components/Patterns 三层 + 设计/开发/内容三角色路径 + release roundup 运营层,Rovo AI 设计模式专区示范「AI 时刻的界面规范怎么写」</span></li>
+        <li><span class="d">11.08</span><a href="https://designsystemsrepo.com/">Design Systems Repo — 一张持续更新的「真实设计系统」地图</a><span class="note">Design Systems/Articles/Tools/Talks 四轴收录,Wonderflow Wanda、Finastra、REI Cedar 等真实组织系统文档,把案例、文章、工具、演讲分成四个独立入口的信息架构示范</span></li>
+        <li><span class="d">11.05</span><a href="https://modernfontstacks.com/">Modern Font Stacks — 14 组零下载零布局偏移的系统字体栈</a><span class="note">按字体气质分类的跨系统回退链,零请求零布局偏移零闪白,附字重覆盖表与跨系统渲染预览,CC0 复制即用,大屏端最便宜的一笔字体优化</span></li>
+        <li><span class="d">11.04</span><a href="https://www.fontshare.com/">Fontshare — ITF 把 100 款专业字体全部免费开放的官方平台</a><span class="note">Fonts 100 + Pairs 100 官方配对,Satoshi/General Sans/Clash Display 免费商用,一个团队统一气质的策展型字体库</span></li>
+        <li><span class="d">11.02</span><a href="https://interfaceingame.com/">Interface In Game — 6,325 张游戏主菜单截图组成的焦点导航题库</a><span class="note">按 21 类 UI 元素而非作品切片 × 15 类型 × 10 主题交叉检索,附 Ubisoft/Massive/Territory 一线 UX 访谈,遥控器焦点设计最好的老师不在电视行业里</span></li>
+        <li><span class="d">11.01</span><a href="https://refero.design/">Refero — 只收上线产品的 14 万张真实界面截图库</a><span class="note">400+ Web/iOS 产品,按页面类型/流程/UX 模式/元素四轴检索,反向搜图 + Figma 插件 + MCP,姊妹站提供 AI 可读设计规范</span></li>
+        <li><span class="d">10.31</span><a href="https://www.designspells.com/">Design Spells — 只收「一秒之内」的微交互与彩蛋图鉴</a><span class="note">按 Feedback/Loading/Transitions/Onboarding 交互时机分类,把灵感单位从整页降到单个动作,Linear/Figma/Airbnb 真实案例</span></li>
+        <li><span class="d">10.29</span><a href="https://checklist.design/">Checklist Design — 把每个 UI 元素拆成一张「发布前必查」核对清单</a><span class="note">免费清单库按 Design System/网站/Web App/移动端/任务流五板块组织,每个组件一张上线前必查表,与平台级 TV 质量清单叠起来才是完整走查体系</span></li>
+        <li><span class="d">10.28</span><a href="https://minimal.gallery/">Minimal Gallery — 自 2013 年日更至今的极简网站画廊</a><span class="note">每条案例配桌面+移动双截图,投稿制高拒稿不收付费收录,灵感画廊的信任来自策展纪律而非数量</span></li>
+        <li><span class="d">10.27</span><a href="https://httpster.net/">Httpster — 3,116 个网站铺成一条不加筛选的时间轴</a><span class="note">排版优先、零筛选器的策展画廊,同站改版按年份重复收录,改版提案现成的「设计演化对照」</span></li>
+        <li><span class="d">10.26</span><a href="https://component.gallery/">The Component Gallery — 按组件类型索引 95 套设计系统</a><span class="note">60 组件 / 95 设计系统 / 2,671 实例横向对照,敢标 Accessibility issues 与 Unmaintained 负项,带编辑点评的策展范本</span></li>
+        <li><span class="d">10.25</span><a href="https://pageflows.com/">Page Flows — 1 万多段带注释的真实产品流程录屏库</a><span class="note">10,826 段流程视频 + 176,467 截图 + 20,115 封生命周期邮件,按类目/行业/UX Pattern 三维检索,把「截图灵感」升级成可播放的交互决策</span></li>
+        <li><span class="d">10.24</span><a href="https://coolors.co/">Coolors — 按一下空格就生成一套配色的秒级工具</a><span class="note">空格换方案 + 锁定单色只重摇其余,Visualizer 把色卡贴到真实界面预览,Contrast Checker 兜底对比度</span></li>
+        <li><span class="d">10.22</span><a href="https://lawsofux.com/">Laws of UX — 把「为什么该这样排」翻译成 30 条可引用的心理学法则</a><span class="note">Jon Yablonski 维护,每页一句话定义+图示+学术出处+界面范例,Fitts/Hick/Miller/Doherty 400ms 可直接当评审依据</span></li>
+        <li><span class="d">10.20</span><a href="https://fontsinuse.com/">Fonts In Use — 只收录「字体真实应用」的排版档案馆</a><span class="note">2011 年 Stephen Coles 等发起,按字体/行业/格式三维检索 140 年案例,选字与排版气质的实战参照</span></li>
+        <li><span class="d">10.19</span><a href="https://www.awwwards.com/">Awwwards — 全球网页设计奖项与趋势风向标</a><span class="note">Site of the Day 每日精选 + Collections 风格定位，趋势灵感与质量认证的双重体系</span></li>
+        <li><span class="d">09.17</span><a href="https://land-book.com">Land-book — 人工精选、以全页截图说话的网页设计画廊</a><span class="note">全页截图 + 类型收藏夹,人工策展验证灵感类产品质量密度优先</span></li>
+        <li><span class="d">09.15</span><a href="https://colorhunt.co">Color Hunt — 社区投票筛选的免费配色方案库</a><span class="note">数千套社区验证的四色组合,dark/warm/cold 情绪标签贴合客厅氛围,可取色可复制 HEX</span></li>
+        <li><span class="d">09.14</span><a href="https://siteinspire.com/">SiteInspire — Daniel Howells 单人策展 18 年的 8,000+ 网站分类矩阵</a><span class="note">Style/Type/Subject/Platform 四维交叉筛选,网页视觉语言的全类目底盘</span></li>
+        <li><span class="d">09.13</span><a href="https://onepagelove.com/">One Page Love — 单页网站画廊</a><span class="note">Rob Hope 2008 年至今 8,880+ 单页网站 + 2,884+ 可复用段落 + 8,800+ 模板,按类目/风格/平台/技术栈四维度筛选</span></li>
+        <li><span class="d">09.10</span><a href="https://www.lapa.ninja/">Lapa Ninja — 独立工作室 10 年累积的着陆页垂直画廊</a><span class="note">7,300+ 着陆页 + 15,000+ 全页截图,按行业/风格/颜色/技术栈多维筛选</span></li>
+        <li><span class="d">09.09</span><a href="https://darkmodedesign.com/">Dark Mode Design — 暗色界面设计画廊</a><span class="note">深色背景下视觉层级、质感对比和光影运用的案例策展</span></li>
+        <li><span class="d">09.07</span><a href="https://www.typewolf.com">Typewolf — 独立字体策展人维护 13 年的字体趋势观察站</a><span class="note">每日拆解字体案例 + 完整字体分类榜/组合榜，大屏小屏字体决策的参考矿</span></li>
+        <li><span class="d">09.07</span><a href="https://hoverstat.es">Hover States — 16 年只做一件事的网页动效档案馆</a><span class="note">Chambers Judd 持续 16 年的 hover/click/cursor/scroll 入场动效 HTML5 循环视频档案馆</span></li>
+        <li><span class="d">09.05</span><a href="https://footer.design">Footer.design — 全球唯一的页脚设计画廊</a><span class="note">按视觉语言分 55 类，研究"终场仪式"版式的样本现场</span></li>
+        <li><span class="d">09.04</span><a href="https://mobbin.com">Mobbin — App 界面模式数据库</a><span class="note">按类目检索数万 App 逐屏截图，研究信息层级的考古现场</span></li>
+        <li><span class="d">08.27</span><a href="https://godly.website">Godly — 高端网页视觉精选画廊</a><span class="note">每日一个顶级网页案例，大字号编辑排版可迁移到大屏</span></li>
+      </ol>
+    </div>
+
+    <div class="hall">
+      <div class="hall-head h3">
+        <span class="num">Ⅲ</span><span class="name">移动端亮点</span>
+        <span class="count">43 条灵感</span>
+      </div>
+      <ol>
+        <li><span class="d">12.22</span><a href="https://apps.apple.com/us/app/setlog-friends-camera/id6587576438">setlog – friends camera — 2026 文化影响力奖：把社交削到只剩「整点拍 2 秒、自动剪成共同日记」，还用一次「两天回滚」示范了什么叫尊重用户的肌肉记忆</a><span class="note">New Chat(首尔/纽约)开发,Log 房间整点拍 2–3s、凌晨 4 点自动合成分屏 Vlog,只能实时拍不可相册选/补拍、无点赞粉丝广场滤镜无断签惩罚;2026-07 横视频竖排整列→竖视频 zigzag 改版遭两天反弹,加回「经典布局」开关并恢复旧 UI、按群组灰度——与 Neal.fun 的 UI Switcheroo 正反呼应</span></li>
+        <li><span class="d">12.18</span><a href="https://apps.apple.com/cn/app/stresswatch-hrv-stress-tracker/id6444737095">StressWatch — 2026 Apple Watch 年度 App 入围：把 HRV 压力数据藏进一只「会变色的泡泡」，让健康指标变成抬腕一瞥就懂的情绪语言</a><span class="note">两位前 PM+设计师所做,全球近 400 万用户/171 国推荐,HRV→Mr.Fizz 压力泡泡变色表情(优秀→正常→注意→过载)+持续偏高轻震提醒,AI 建议落到喝水/呼吸/走一走立刻能做的一步,表盘可固定 glanceable,数据全设备端处理不上传,ACM CHI PLAY 论文「Ludic Ambiguity on the Wrist」讲用户把读数玩成社交玩具</span></li>
+        <li><span class="d">12.15</span><a href="https://apps.apple.com/us/app/tiny-bookshop/id6766267906">Tiny Bookshop — 2026 文化影响力奖：把「开一家海边二手书店」做成一场温柔的推荐练习，顾客不是流量而是有口味、有故事的人</a><span class="note">Skystone Games 发行,把推荐系统还原为人际对话,装饰即机制+地点-人群-口味三层建模读者,免费试玩三天+一次买断零广告零内购,治愈系叙事同样拿文化影响力奖</span></li>
+        <li><span class="d">12.14</span><a href="https://apps.apple.com/hk/app/consume-me/id6769877287">Consume Me — 2026 文化影响力奖：把节食、日程与身体焦虑做成便当拼图和每日策略，用交互机制本身承载叙事</a><span class="note">Hexecutable 发行/Jenny Jiao Hsia 领衔,半自传生活模拟,节食=便当拼图+不想吃的扔给小狗,时间管理=每日策略,体面装备一天寿命+洗衣服重置,13+ 结局多为坏结局,机制即叙事</span></li>
+        <li><span class="d">12.12</span><a href="https://apps.apple.com/us/app/and-roger/id6761811652">and Roger — 2026 文化影响奖：把认知障碍从剧情写进交互本身，故意「不好用」的界面反而是叙事语言</a><span class="note">讲谈社 GCL 发行/TearyHand Studio 的 yona 一人开发,三章约一小时,用失准交互模拟认知障碍「weaponizes bad UX on purpose」,GDC 2026 观众奖+TGS SOWN 最佳美术,29 语言,商店写明心理预警可随时中止——「理解」目的下可用性让位共情的伦理样本</span></li>
+        <li><span class="d">12.09</span><a href="https://apps.apple.com/cn/app/live-transcribe-hearing-buddy/id6747363502">Hearing Buddy — 2026 文化影响力奖：一台手机给整间房生成字幕，而对话一个字都不离开设备</a><span class="note">2026 包容性入围+文化影响力奖,听障人士本人打造,免费不限量设备端实时字幕无需联网,一屋共享字幕+每人自选阅读语言/免费翻译+设备直连无账户无服务器,Watch 姓名/提问轻点,18 种语言五端</span></li>
+        <li><span class="d">12.08</span><a href="https://apps.apple.com/cn/vision/story/id6819947099">Museas — 2026 年度 Vision Pro App：一个人的「空间美术馆」，把客厅变成可以自己布置的展厅</a><span class="note">数千幅名画 + 私人策展式语音导览,收藏选画框挂到真实墙面且跨会话状态持久,按艺术史脉络跨馆叙事而非按 CP 罗列,极简展厅/日式神社沉浸场景,免费馆藏 + 付费特展</span></li>
+        <li><span class="d">12.06</span><a href="https://getmockup.app/">Mockup — 2026 年度 iPad App：把「画线框图」降维成「在纸上涂鸦」的贝鲁特一人工作室</a><span class="note">45+ 设备框架上手绘草图→形状识别→拖元素成线框→连帧出可点原型,Apple Pencil 触感对齐 + SharePlay,「原型即交接物」把可点击原型喂给 LLM 的 AI 时代工作流</span></li>
+        <li><span class="d">12.04</span><a href="https://www.bevel.health/">Bevel — 2026 年度 Apple Watch App：把一堆健康指标换算成「今天该不该练」的一句话答案</a><span class="note">睡眠/训练负荷/心率/恢复多源合成健康评分 + AI 健康教练,「决策型主页面」先给答案再展开明细,结论先行的 2026 颁奖风向,AI 退居幕后样本</span></li>
+        <li><span class="d">12.02</span><a href="https://elevenreader.io/blog/apple-elevenreader-2026-iphone-apps-of-the-year">ElevenReader — 把「读屏」从辅助功能升级成产品本体的 AI 朗读 App</a><span class="note">2026 年度 iPhone App 入围,朗读既是通勤伴听也是视障/读写障碍人群刚需入口,Siri/CarPlay/Duo/Widget/Vision 每个系统能力对应一个真实场景</span></li>
+        <li><span class="d">12.01</span><a href="https://apps.apple.com/cn/app/raylie-flight-view-guide/id6793443320">Raylie — 把一张登机牌变成「窗外看点时间轴」的飞行导览 App</a><span class="note">2026 年度 iPhone App 入围,「事件+时间+方位」三元结构与电视端 EPG 同构,输入全借用已有动作(钱包/日历/拍照),「此刻的地球」用一整颗星球承担信息层级</span></li>
+        <li><span class="d">11.29</span><a href="https://katharoom.com/">Katha Room — 把睡前故事做成「零屏幕」音频仪式的儿童 App</a><span class="note">2026 ADA 社会影响入围,儿童产品反自己的媒介做 screen-free,信息架构只留「选—听—定时」三个动作,睡前定时器+连播+AirPlay 先定义场景再倒推功能,贡德艺术+本地语言是本地化的真解法</span></li>
+        <li><span class="d">11.28</span><a href="https://detail.co">Detail — 2025 iPad 年度 App：把「剪辑」从时间线操作变成等待结果</a><span class="note">AI Auto-Edit 录完即成片 + 文字当剪辑界面(点词跳转/滑词剪切)+ AI Director 提词器跟人走,「文本即索引」可直接迁移到电视端搜索与 EPG 回看</span></li>
+        <li><span class="d">11.25</span><a href="https://sspai.com/post/111181">(Not Boring) Camera — 用 3D 游戏引擎把相机机身重画一遍的 2 人工作室</a><span class="note">SceneKit 画整台机身、光影随倾斜实时变化,每次按键 12 种随机变体音效把「重复疲劳」当工程问题解,拟物不是复古而是重建「操作一件实物」的身体记忆</span></li>
+        <li><span class="d">11.23</span><a href="https://www.cosmos.so/">Cosmos — 把「要不要看 AI 生成内容」做成三档开关的灵感收藏 App</a><span class="note">AI 内容显示/模糊/隐藏的全局可见度开关而非逐条角标,色环替代输入框、Find similar elements 让检索连续延伸,收藏夹协作 + 浏览器扩展 + Sequence 周刊 + Shop 四层叠加</span></li>
+        <li><span class="d">11.21</span><a href="https://gtrwiz.app/">Guitar Wiz — 2026 ADA「多元包容」得主：旁白优先的吉他手工具包</a><span class="note">VoiceOver 从读标签升级为语音指导教学,动态字体+增强对比+不以颜色区分默认可用,一人团队把无障碍做成主功能而非合规项</span></li>
+        <li><span class="d">11.20</span><a href="https://tideguide.com/">Tide Guide: Charts &amp; Tables — 2026 ADA 视觉图像得主：一根可拖动的曲线讲完一整天的水</a><span class="note">拖动即预览的时间轴交互可直接迁移 EPG 与进度条,同坐标系切指标=焦点容器收页,分设备给版式而非等比放大,小组件+Live Activity 是省一步的标准化做法</span></li>
+        <li><span class="d">11.18</span><a href="https://lumy.app/">Lumy — 用「模式」把数据工具改造成意图驱动产品的日照追踪 App</a><span class="note">2025 ADA 乐趣横生入围,日常/摄影/冥想模式让架构跟随用户此刻目标,读健康 App 心境给晒太阳建议,全离线 + 含 Apple TV 五端一致</span></li>
+        <li><span class="d">11.16</span><a href="https://seitan.app/">Mela — 把「正在做菜」做成全屏 Cook Mode 的食谱 App</a><span class="note">当前步全亮其余变暗的注意力设计,食材点击打勾 + 灵动岛计时器,浏览器/RSS/扫描三类输入全部借用已有动作,清单寄生系统 Reminders/Calendar 而非自建孤岛</span></li>
+        <li><span class="d">11.13</span><a href="https://developer.apple.com/cn/news/?id=ux44ymcr">grug — 2026 ADA「乐趣横生」得主：把整套字体系统亲手画出来的箴言 App</a><span class="note">荷兰 2 人团队自绘全部字形并搭起渲染引擎,无登录无云同步的零摩擦首启,刻意保留粗糙感作人格资产——「糙」是风格化产品的地基</span></li>
+        <li><span class="d">11.11</span><a href="https://developer.apple.com/cn/news/?id=v1nphz91">Moonlitt — 复杂全留幕后的月相 App，2026 ADA 出色互动得主</a><span class="note">3 人团队把天文演算藏进「看一眼月亮」,一条评论+月食流量峰值催生整套月食追踪,五端+iPhone Duo 双屏形态自适应</span></li>
+        <li><span class="d">11.10</span><a href="https://www.feather.art/">Feather: Draw in 3D — 把「建模」藏进「画画」这个人人会的动作里</a><span class="note">2025 ADA 视觉图像得主,2D 线条直接长成 3D 曲线,摇杆编辑 + 3D Liquify 让「编辑像打游戏」,降门槛靠替换动作而非写教程</span></li>
+        <li><span class="d">11.08</span><a href="https://www.watchduty.org/">Watch Duty — 把「可信」设计成产品本身的非营利野火警报 App</a><span class="note">501(c)(3) 非营利 + 报告员人工核实警报流,Live Map 主界面 + 疏散指令单独成块,官方数据与社区照片分层呈现,信息可信度可视化范本</span></li>
+        <li><span class="d">11.06</span><a href="https://capwords.app/">CapWords — 把「拍照」这个已有动作变成唯一入口的语言学习 App</a><span class="note">2025 ADA 乐趣横生 + App Store 年度 App,拍照→双语单词贴纸→间隔重复→AI 口语对话,不新增流程只借用已有动作的首启零门槛范本</span></li>
+        <li><span class="d">11.04</span><a href="https://ouraring.com/">Oura — 把 50+ 健康指标收敛成单一分数的智能戒指健康系统</a><span class="note">硬件无屏、结论直达,Symptom Radar 主动预警「该休息了」,先结论后明细的「不打扰式」健康系统范本</span></li>
+        <li><span class="d">11.03</span><a href="https://developer.apple.com/cn/news/?id=i74v3f4r">Bears Gratitude — 2024 ADA「乐趣横生」得主的感恩日记 App</a><span class="note">无登录屏 + 线性设计方法 + 第一人称提示语轻扫卡片,按体验顺序而非功能架构设计,2 人团队拿 ADA 的启示</span></li>
+        <li><span class="d">11.01</span><a href="https://opal.so/">Opal — 把「少玩手机」做成有分数、有规则、有奖励的专注系统</a><span class="note">4M+ 用户,Opal Score® 多源合成单分数 + Focus Rules®/Timer®/Gems® 收集奖励 + Hard Mode 不可取消,日均省 1h23m</span></li>
+        <li><span class="d">10.30</span><a href="https://endel.io/">Endel — 一个没有内容库的 App：只让你选「状态」，不让你选「内容」</a><span class="note">400 万+ 下载,声音按时间/天气/心率/位置实时生成永不重复,Focus/Relax/Sleep/Activity 四入口 + Autoplay,生成式视觉可作 TV 待机与屏保范本</span></li>
+        <li><span class="d">10.29</span><a href="https://structured.app/">Structured — 把一整天压成一条可缩放时间线的日规划 App</a><span class="note">15M+ 下载,待办与日历汇成单一视觉时间线,周月视图只是同一模型的不同焦距,可迁移到 TV 端 EPG 与内容时间轴</span></li>
+        <li><span class="d">10.27</span><a href="https://gentlerstories.com/theoutsiders">The Outsiders — 把「今天该练还是该歇」收敛成一个分数</a><span class="note">2026 ADA 交互入围,多源恢复指标合成单一 Readiness 分数,先答「现在该干什么」再展开支撑指标</span></li>
+        <li><span class="d">10.25</span><a href="https://gentlerstories.com/gentlerstreak">Gentler Streak — 一个敢劝你休息的健身 App</a><span class="note">2024 ADA 社会影响得主,Activity Path 日/10天/30天三视图 + 可改「活动状态」消除 FOMO,把负向建议做成主功能</span></li>
+        <li><span class="d">10.23</span><a href="https://www.fifthstarlabs.com/">Sky Guide — 把「时间」做成主控件的观星应用</a><span class="note">AR 指向即查询 + Time Travel 时间轴拖动 + Night Vision 红屏护夜视,「时间轴本身就是主界面」可迁移到 TV 端 EPG</span></li>
+        <li><span class="d">10.22</span><a href="https://halide.cam/">Halide Mark II — 用「拨盘手势」把专业参数藏进一根拇指</a><span class="note">2022 ADA 视觉图像得主,上下滑曝光/左右滑对焦的拨盘隐喻,正好对应 TV 端连续参数调节</span></li>
+        <li><span class="d">10.19</span><a href="https://www.meetcarrot.com/weather">CARROT Weather — 把天气 App 做出「人格」的毒舌 AI</a><span class="note">2021 ADA 交互类得主,五档可调语气 + 全自定义布局,证明「有趣」不必牺牲「可信」</span></li>
+        <li><span class="d">10.19</span><a href="https://www.craft.do/">Craft — 把文档做成「值得分享」的块级笔记与任务工具</a><span class="note">ADA 入围，块级编辑 + 拖拽重排让信息结构可见即可得，从草稿到分享全程高完成度</span></li>
+        <li><span class="d">10.16</span><a href="https://www.macrumors.com/2024/01/08/clear-to-do-app-revamp/">Clear 2 — 无按钮手势待办应用的十年回归</a><span class="note">下拉/捏合/拖拽等手势与震动、音效配合，把手机触控媒介特性用到极致</span></li>
+        <li><span class="d">09.15</span><a href="https://culturedcode.com/things/">Things 3 — 两次 Apple Design Award 得主的待办应用</a><span class="note">Magic Plus 按住推开列表即建任务,每个动画都保住位置感,"白纸感"交互的十年范本</span></li>
+        <li><span class="d">09.09</span><a href="https://linear.app">Linear — 面向工程团队的极简问题追踪工具</a><span class="note">深色界面下焦点态克制的处理,跨端一致的设计语言值得 TV 端借鉴</span></li>
+        <li><span class="d">09.08</span><a href="https://www.notion.com/product/calendar">Notion Calendar — 把日程、待办、项目时间线缝进一张可协作的日历</a><span class="note">多源时间事件合并到一条时间线,信息密度高但看着不累的日程工具典型</span></li>
+        <li><span class="d">09.07</span><a href="https://copilot.money">Copilot Money — 把"六张表"压成一条资金曲线</a><span class="note">2024 ADA Finalist，单一资金时间线 + 周边小型图表 + AI 分类的克制财务 App</span></li>
+        <li><span class="d">09.06</span><a href="https://amie.so">Amie — 把待办、心情、日程缝成一个屏幕</a><span class="note">多模块同构时间线 + 单一手势添加的"信息密度"最干净解法</span></li>
+        <li><span class="d">08.28</span><a href="https://arc.net/search">Arc Search — 帮你浏览的 AI 浏览器</a><span class="note">打开即搜索的零步启动，多来源合成单页答案</span></li>
+        <li><span class="d">08.27</span><a href="https://flighty.com">Flighty — 航班追踪的细节教科书</a><span class="note">ADA 得主，实时活动/灵动岛的高情感价值运用</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===================== 页脚 ===================== -->
+  <footer>
+    <div class="mark">灵 感 日 报</div>
+    <div class="sub">THE DAILY INSPIRATION · 每日两条灵感 · 持续提升审美 · 常来看看</div>
+  </footer>
+
+</div>
+</body>
+</html>
